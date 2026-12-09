@@ -1,0 +1,112 @@
+[service]
+host = "127.0.0.1"
+port = 18795
+state_dir = 'C:\Abhyudit_Files\JARVIS\thin_jarvis\state'
+timezone = "Asia/Katmandu"
+
+[ai]
+adapter = "codex"
+model = "gpt-6-luna"
+effort = "low"
+workspace = 'C:\Abhyudit_Files\JARVIS'
+# Production owner-authorized access; use workspace-write/untrusted for isolation.
+sandbox = "danger-full-access"
+approval_policy = "never"
+web_search = "live"
+browser_mcp_enabled = true
+browser_executable = 'C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe'
+timeout_seconds = 180
+
+[sessions]
+idle_seconds = 3600
+
+[coordination]
+enabled = true
+voice_notifications = true
+max_corrections = 2
+max_worker_turns = 10
+max_auto_answers = 3
+max_job_seconds = 1800
+# Includes input, cached input and output tokens across worker/reviewer/mediator.
+max_total_tokens = 200000
+# Separate bounded allowance for independent read-only review, including recovery.
+max_review_tokens = 30000
+
+[memory]
+max_chars = 2400
+
+[apps]
+notepad = 'C:\Windows\System32\notepad.exe'
+calculator = 'C:\Windows\System32\calc.exe'
+brave = 'C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe'
+"vs code" = 'C:\Users\ASUS\AppData\Local\Programs\Microsoft VS Code\Code.exe'
+
+[controls]
+screenshots_dir = 'C:\Users\ASUS\OneDrive\Pictures\Screenshots'
+vscode_executable = 'C:\Users\ASUS\AppData\Local\Programs\Microsoft VS Code\Code.exe'
+
+[projects]
+jarvis = 'C:\Abhyudit_Files\JARVIS'
+"posture os" = 'C:\Abhyudit_Files\CreoTech\PostureOS\postureOS'
+"cv screening" = 'C:\Abhyudit_Files\Infinite\AI-CV-Screening'
+"portfolio website" = 'C:\Abhyudit_Files\portfolio_website'
+"navigation project" = 'C:\Abhyudit_Files\Documents\ieee\keyo'
+
+[folders]
+downloads = 'C:\Users\ASUS\Downloads'
+documents = 'C:\Users\ASUS\OneDrive\Documents'
+desktop = 'C:\Users\ASUS\OneDrive\Desktop'
+pictures = 'C:\Users\ASUS\OneDrive\Pictures'
+screenshots = 'C:\Users\ASUS\OneDrive\Pictures\Screenshots'
+
+[audio_outputs]
+speakers = 'Speakers (Realtek(R) Audio)'
+
+[file_search]
+roots = ['C:\Users\ASUS\Downloads', 'C:\Users\ASUS\OneDrive\Documents', 'C:\Users\ASUS\OneDrive\Desktop', 'C:\Abhyudit_Files']
+
+[aliases]
+"what's the time" = "what time is it"
+"stop talking" = "stop"
+
+[routines]
+
+[playlists]
+# focus = "https://music.youtube.com/playlist?list=YOUR_PLAYLIST_ID"
+
+[browser]
+enabled = false
+profile_dir = 'C:\Abhyudit_Files\JARVIS\thin_jarvis\state\music-browser'
+headless = false
+
+[gmail]
+# Requested at the next Google consent; existing account grants are not upgraded automatically.
+access = "read-write"
+enabled = false
+client_file = 'C:\Abhyudit_Files\JARVIS\thin_jarvis\state\gmail-client.json'
+# Legacy migration source only; active credentials use DPAPI in state/gmail-accounts.sqlite3.
+token_file = 'C:\Abhyudit_Files\JARVIS\thin_jarvis\state\gmail-token.json'
+max_messages = 30
+
+[telegram]
+enabled = false
+owner_chat_id = ""
+# Token is read from state/telegram-token; never put it here.
+
+[voice]
+overlay_enabled = true
+overlay_idle_visible = false
+enabled = false
+silence_seconds = 0.8
+recordings_dir = 'C:\Abhyudit_Files\JARVIS\ElevenLabs MP3'
+whisper_model = 'C:\Abhyudit_Files\JARVIS\thin_jarvis\models\ggml-small.en.bin'
+wake_model = 'C:\Abhyudit_Files\JARVIS\thin_jarvis\models\vosk-model-small-en-us-0.15'
+
+[tts]
+primary = "elevenlabs"
+fallback = "gemini"
+elevenlabs_voice = "fFlPOzjbfoXNwQgbW5tw"
+elevenlabs_model = "eleven_multilingual_v2"
+gemini_model = "gemini-3.8-flash-lite-tts"
+gemini_voice = "Cruz"
+gemini_style = "Calm, slightly deep, professional middle aged British male. Warm, clear baritone; measured pace; understated confidence; willingness to speak in the tone; natural conversational delivery"

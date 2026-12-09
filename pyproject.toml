@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thin-jarvis"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["aiohttp>=3.10,<4", "tzdata>=2025.1"]
+
+[project.optional-dependencies]
+windows = ["pycaw", "winsdk", "psutil>=7,<8", "Pillow>=10"]
+browser = ["playwright>=1.50,<2"]
+gmail = ["google-api-python-client", "google-auth-oauthlib", "requests>=2.31,<3"]
+voice = ["numpy", "sounddevice", "vosk", "pywhispercpp", "miniaudio", "Pillow>=10"]
+test = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[tool.setuptools.packages.find]
+include = ["thin_jarvis*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.setuptools.package-data]
+thin_jarvis = ["ui/*.html", "ui/*.js", "ui/*.css", "ui/*.svg", "ui/*.ico"]

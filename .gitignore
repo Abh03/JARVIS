@@ -1,0 +1,31 @@
+.venv/
+state/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+config.toml
+agent_workspace/
+node_modules/
+mobile/build/
+mobile/dependencies/
+mobile/installers/
+mobile/dist/
+
+# Local credentials and environment overrides
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.jks
+
+# Downloaded models and browser traces
+models/
+.playwright-mcp/
+
+# Generated validation data can contain conversations and account details
+validation/*
+!validation/*.py
+!validation/*.cjs
+mobile/READY.json
